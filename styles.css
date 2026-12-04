@@ -63,6 +63,14 @@ h5, .h5 { font-size: 16px; font-weight: 600; color: var(--rx-ink); margin: 0; }
   top: 0; bottom: 0; left: 0;
   z-index: 1000;
   transition: all 0.3s;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rx-sidebar::-webkit-scrollbar {
+  display: none;                /* Chrome, Edge, Safari */
 }
 
 .rx-sidebar-brand {
@@ -84,6 +92,12 @@ h5, .h5 { font-size: 16px; font-weight: 600; color: var(--rx-ink); margin: 0; }
   padding: 16px 12px;
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rx-sidebar-nav::-webkit-scrollbar {
+  display: none;
 }
 .rx-sidebar-title {
   font-size: 11px;
@@ -136,6 +150,7 @@ h5, .h5 { font-size: 16px; font-weight: 600; color: var(--rx-ink); margin: 0; }
 .rx-main {
   margin-left: 260px;
   flex: 1;
+  min-width: 0;            /* <- agregá esta línea */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -169,7 +184,7 @@ h5, .h5 { font-size: 16px; font-weight: 600; color: var(--rx-ink); margin: 0; }
 .rx-topbar-user { display: flex; align-items: center; gap: 12px; font-weight: 600; }
 
 /* --- CONTENT AREA --- */
-.rx-content { padding: 32px; flex: 1; }
+.rx-content { padding: 32px; flex: 1; min-width: 0;  }
 
 /* ============================================================
    COMPONENTES (Estilo Radisson)
@@ -295,9 +310,40 @@ h5, .h5 { font-size: 16px; font-weight: 600; color: var(--rx-ink); margin: 0; }
    Logo rolexsa
 ============================================================ */
 .rx-sidebar-brand img {
-  width: 100px;      /* el ancho que quieras */
-  height: 65px;      /* mantiene la proporción */
-  justify-content: right;
-  align-items: center;
-  display: block;
+  width: 190px;      
+  height: 90px;      
+}
+
+.rx-marquee {
+  overflow: hidden;            /* oculta lo que queda fuera de la caja */
+  width: 100%;
+  padding: 16px 0;
+  max-width: 100%;  
+}
+
+.rx-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;          /* la cinta mide lo que midan todas las imágenes */
+  animation: rx-scroll 25s linear infinite;
+}
+
+.rx-marquee:hover .rx-marquee-track {
+  animation-play-state: paused;   /* se pausa al pasar el mouse */
+}
+
+.rx-marquee-track img {
+  width: 220px;
+  height: 140px;
+  object-fit: contain;      /* se ve entera, sin recorte ni estiramiento */
+  background: #fff;         /* relleno para los espacios que sobran */
+  border: 1px solid #e1e8f1;
+  border-radius: 12px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+@keyframes rx-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 8px)); }   /* 8px = la mitad del gap */
 }
